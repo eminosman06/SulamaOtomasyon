@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSI Sulama AI - Akıllı Sulama Hesaplama Sistemi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💧 DSI Sulama AI</h1>
+            <p>Akıllı Sulama Hesaplama ve Optimizasyon Sistemi</p>
+            <p><small>TAGEM suET metodolojisi ile geliştirilmiştir</small></p>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="main-content">
+            <form id="irrigationForm">
+                <!-- Giriş Bölümü -->
+                <div class="input-section">
+                    <h2 class="section-title">📊 Veri Girişi</h2>
+                    
+                    <!-- Kullanıcı Bilgileri -->
+                    <div class="form-group">
+                        <label for="user_name">👤 Kullanıcı Adı</label>
+                        <input type="text" id="user_name" name="user_name" placeholder="Adınızı girin">
+                    </div>
+                
+                <!-- Tarla Bilgileri -->
+                <h3 style="margin: 20px 0 15px 0; color: #2c3e50; font-size: 1.1em;">🌾 Tarla Bilgileri</h3>
+                
+                <div class="form-group">
+                    <label for="field_area">📐 Tarla Alanı (m²)</label>
+                    <input type="number" id="field_area" name="field_area" placeholder="Örn: 5000" min="1" value="5000">
+                </div>
+                
+                <!-- Konum Bilgileri -->
+                <div class="location-section">
+                    <h3 style="color: white; margin-bottom: 1rem; text-align: center;">🌍 Konum Bilgileri</h3>
+                    
+                    <div class="location-controls">
+                        <div class="form-group">
+                            <label for="city_select" style="color: white;">🏙️ Şehir Seçin</label>
+                            <select id="city_select" name="location" style="background: rgba(255,255,255,0.9);">
+                                <option value="">Şehir seçin veya manuel koordinat girin</option>
+                                
+                                <!-- Türkiye'nin 81 İli - API Uyumlu Şehir İsimleri -->
+                                <option value="Adana">01 - Adana</option>
+                                <option value="Adiyaman">02 - Adıyaman</option>
+                                <option value="Afyonkarahisar">03 - Afyonkarahisar</option>
+                                <option value="Agri">04 - Ağrı</option>
+                                <option value="Amasya">05 - Amasya</option>
+                                <option value="Ankara">06 - Ankara</option>
+                                <option value="Antalya">07 - Antalya</option>
+                                <option value="Artvin">08 - Artvin</option>
+                                <option value="Aydin">09 - Aydın</option>
+                                <option value="Balikesir">10 - Balıkesir</option>
+                                <option value="Bilecik">11 - Bilecik</option>
+                                <option value="Bingol">12 - Bingöl</option>
+                                <option value="Bitlis">13 - Bitlis</option>
+                                <option value="Bolu">14 - Bolu</option>
+                                <option value="Burdur">15 - Burdur</option>
+                                <option value="Bursa">16 - Bursa</option>
+                                <option value="Canakkale">17 - Çanakkale</option>
+                                <option value="Cankiri">18 - Çankırı</option>
+                                <option value="Corum">19 - Çorum</option>
+                                <option value="Denizli">20 - Denizli</option>
+                                <option value="Diyarbakir">21 - Diyarbakır</option>
+                                <option value="Edirne">22 - Edirne</option>
+                                <option value="Elazig">23 - Elazığ</option>
+                                <option value="Erzincan">24 - Erzincan</option>
+                                <option value="Erzurum">25 - Erzurum</option>
+                                <option value="Eskisehir">26 - Eskişehir</option>
+                                <option value="Gaziantep">27 - Gaziantep</option>
+                                <option value="Giresun">28 - Giresun</option>
+                                <option value="Gumushane">29 - Gümüşhane</option>
+                                <option value="Hakkari">30 - Hakkâri</option>
+                                <option value="Hatay">31 - Hatay</option>
+                                <option value="Isparta">32 - Isparta</option>
+                                <option value="Mersin">33 - Mersin</option>
+                                <option value="Istanbul">34 - İstanbul</option>
+                                <option value="Izmir">35 - İzmir</option>
+                                <option value="Kars">36 - Kars</option>
+                                <option value="Kastamonu">37 - Kastamonu</option>
+                                <option value="Kayseri">38 - Kayseri</option>
+                                <option value="Kirklareli">39 - Kırklareli</option>
+                                <option value="Kirsehir">40 - Kırşehir</option>
+                                <option value="Kocaeli">41 - Kocaeli</option>
+                                <option value="Konya">42 - Konya</option>
+                                <option value="Kutahya">43 - Kütahya</option>
+                                <option value="Malatya">44 - Malatya</option>
+                                <option value="Manisa">45 - Manisa</option>
+                                <option value="Kahramanmaras">46 - Kahramanmaraş</option>
+                                <option value="Mardin">47 - Mardin</option>
+                                <option value="Mugla">48 - Muğla</option>
+                                <option value="Mus">49 - Muş</option>
+                                <option value="Nevsehir">50 - Nevşehir</option>
+                                <option value="Nigde">51 - Niğde</option>
+                                <option value="Ordu">52 - Ordu</option>
+                                <option value="Rize">53 - Rize</option>
+                                <option value="Sakarya">54 - Sakarya</option>
+                                <option value="Samsun">55 - Samsun</option>
+                                <option value="Siirt">56 - Siirt</option>
+                                <option value="Sinop">57 - Sinop</option>
+                                <option value="Sivas">58 - Sivas</option>
+                                <option value="Tekirdag">59 - Tekirdağ</option>
+                                <option value="Tokat">60 - Tokat</option>
+                                <option value="Trabzon">61 - Trabzon</option>
+                                <option value="Tunceli">62 - Tunceli</option>
+                                <option value="Sanliurfa">63 - Şanlıurfa</option>
+                                <option value="Usak">64 - Uşak</option>
+                                <option value="Van">65 - Van</option>
+                                <option value="Yozgat">66 - Yozgat</option>
+                                <option value="Zonguldak">67 - Zonguldak</option>
+                                <option value="Aksaray">68 - Aksaray</option>
+                                <option value="Bayburt">69 - Bayburt</option>
+                                <option value="Karaman">70 - Karaman</option>
+                                <option value="Kirikkale">71 - Kırıkkale</option>
+                                <option value="Batman">72 - Batman</option>
+                                <option value="Sirnak">73 - Şırnak</option>
+                                <option value="Bartin">74 - Bartın</option>
+                                <option value="Ardahan">75 - Ardahan</option>
+                                <option value="Igdir">76 - Iğdır</option>
+                                <option value="Yalova">77 - Yalova</option>
+                                <option value="Karabuk">78 - Karabük</option>
+                                <option value="Kilis">79 - Kilis</option>
+                                <option value="Osmaniye">80 - Osmaniye</option>
+                                <option value="Duzce">81 - Düzce</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="latitude" style="color: white;">📍 Enlem</label>
+                            <input type="number" id="latitude" name="latitude" placeholder="39.9334" step="any" value="39.9334" style="background: rgba(255,255,255,0.9);">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="longitude" style="color: white;">📍 Boylam</label>
+                            <input type="number" id="longitude" name="longitude" placeholder="32.8597" step="any" value="32.8597" style="background: rgba(255,255,255,0.9);">
+                        </div>
+                    </div>
+                    
+                    <div class="location-buttons">
+                        <button type="button" id="get_location" class="btn btn-primary btn-small">📍 Konumumu Al</button>
+                        <button type="button" id="use_city_coords" class="btn btn-secondary btn-small">🏙️ Şehir Koordinatları</button>
+                    </div>
+                </div>
+                
+                <!-- Bitki Bilgileri -->
+                <h3 style="margin: 20px 0 15px 0; color: #2c3e50; font-size: 1.1em;">🌱 Bitki Bilgileri</h3>
+                
+                <div class="form-group">
+                    <label for="crop_type">🌾 Bitki Türü</label>
+                    <select id="crop_type" name="crop_type">
+                        <!-- Tahıllar -->
+                        <optgroup label="🌾 Tahıllar">
+                            <option value="wheat">Buğday</option>
+                            <option value="buğday">Buğday (TR)</option>
+                            <option value="arpa">Arpa</option>
+                            <option value="çavdar">Çavdar</option>
+                            <option value="yulaf">Yulaf</option>
+                            <option value="corn">Mısır</option>
+                            <option value="mısır">Mısır (TR)</option>
+                            <option value="pirinç">Pirinç</option>
+                            <option value="sorgum">Sorgum</option>
+                            <option value="darı">Darı</option>
+                        </optgroup>
+                        
+                        <!-- Sebzeler -->
+                        <optgroup label="🍅 Sebzeler">
+                            <option value="tomato">Domates</option>
+                            <option value="domates">Domates (TR)</option>
+                            <option value="biber">Biber</option>
+                            <option value="patlıcan">Patlıcan</option>
+                            <option value="salatalık">Salatalık</option>
+                            <option value="potato">Patates</option>
+                            <option value="patates">Patates (TR)</option>
+                            <option value="soğan">Soğan</option>
+                            <option value="sarımsak">Sarımsak</option>
+                            <option value="lahana">Lahana</option>
+                            <option value="karnabahar">Karnabahar</option>
+                            <option value="brokoli">Brokoli</option>
+                            <option value="havuç">Havuç</option>
+                            <option value="marul">Marul</option>
+                            <option value="ıspanak">Ispanak</option>
+                            <option value="kabak">Kabak</option>
+                            <option value="bamya">Bamya</option>
+                            <option value="enginar">Enginar</option>
+                        </optgroup>
+                        
+                        <!-- Baklagiller -->
+                        <optgroup label="🫘 Baklagiller">
+                            <option value="fasulye">Fasulye</option>
+                            <option value="nohut">Nohut</option>
+                            <option value="mercimek">Mercimek</option>
+                            <option value="soya">Soya</option>
+                            <option value="bezelye">Bezelye</option>
+                            <option value="börülce">Börülce</option>
+                            <option value="bakla">Bakla</option>
+                        </optgroup>
+                        
+                        <!-- Endüstri Bitkileri -->
+                        <optgroup label="🏭 Endüstri Bitkileri">
+                            <option value="cotton">Pamuk</option>
+                            <option value="pamuk">Pamuk (TR)</option>
+                            <option value="sunflower">Ayçiçeği</option>
+                            <option value="ayçiçeği">Ayçiçeği (TR)</option>
+                            <option value="şekerpancarı">Şeker Pancarı</option>
+                            <option value="susam">Susam</option>
+                            <option value="haşhaş">Haşhaş</option>
+                            <option value="tütün">Tütün</option>
+                            <option value="kolza">Kolza</option>
+                        </optgroup>
+                        
+                        <!-- Meyveler -->
+                        <optgroup label="🍎 Meyveler">
+                            <option value="kavun">Kavun</option>
+                            <option value="karpuz">Karpuz</option>
+                            <option value="çilek">Çilek</option>
+                            <option value="üzüm">Üzüm</option>
+                            <option value="elma">Elma</option>
+                            <option value="armut">Armut</option>
+                            <option value="kiraz">Kiraz</option>
+                            <option value="vişne">Vişne</option>
+                            <option value="şeftali">Şeftali</option>
+                            <option value="kayısı">Kayısı</option>
+                            <option value="erik">Erik</option>
+                            <option value="incir">İncir</option>
+                            <option value="nar">Nar</option>
+                        </optgroup>
+                        
+                        <!-- Kuruyemişler -->
+                        <optgroup label="🥜 Kuruyemişler">
+                            <option value="fındık">Fındık</option>
+                            <option value="ceviz">Ceviz</option>
+                            <option value="badem">Badem</option>
+                            <option value="antepfıstığı">Antep Fıstığı</option>
+                            <option value="kestane">Kestane</option>
+                        </optgroup>
+                        
+                        <!-- Turunçgiller -->
+                        <optgroup label="🍊 Turunçgiller">
+                            <option value="portakal">Portakal</option>
+                            <option value="limon">Limon</option>
+                            <option value="mandalina">Mandalina</option>
+                            <option value="greyfurt">Greyfurt</option>
+                        </optgroup>
+                        
+                        <!-- Yem Bitkileri -->
+                        <optgroup label="🌿 Yem Bitkileri">
+                            <option value="yonca">Yonca</option>
+                            <option value="korunga">Korunga</option>
+                            <option value="fiğ">Fiğ</option>
+                            <option value="üçgül">Üçgül</option>
+                            <option value="çayır">Çayır</option>
+                        </optgroup>
+                        
+                        <!-- Aromatik Bitkiler -->
+                        <optgroup label="🌿 Aromatik & Tıbbi Bitkiler">
+                            <option value="lavanta">Lavanta</option>
+                            <option value="kekik">Kekik</option>
+                            <option value="nane">Nane</option>
+                            <option value="biberiye">Biberiye</option>
+                            <option value="adaçayı">Ada Çayı</option>
+                            <option value="papatya">Papatya</option>
+                            <option value="melisa">Melisa</option>
+                            <option value="kimyon">Kimyon</option>
+                            <option value="anason">Anason</option>
+                        </optgroup>
+                        
+                        <!-- Zeytin -->
+                        <optgroup label="🫒 Ağaç Ürünleri">
+                            <option value="olive">Zeytin</option>
+                            <option value="zeytin">Zeytin (TR)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="growth_stage">📈 Büyüme Dönemi</label>
+                    <select id="growth_stage" name="growth_stage">
+                        <option value="initial">Başlangıç</option>
+                        <option value="development">Gelişim</option>
+                        <option value="mid_season" selected>Orta Dönem</option>
+                        <option value="late_season">Son Dönem</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="planting_date">📅 Ekim Tarihi</label>
+                    <input type="date" id="planting_date" name="planting_date" value="2024-03-01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="soil_type">🌱 Toprak Türü</label>
+                    <select id="soil_type" name="soil_type">
+                        <optgroup label="🏜️ Ana Toprak Grupları">
+                            <option value="tınlı" selected>Tınlı Toprak (İdeal tarım)</option>
+                            <option value="killi">Killi Toprak (Ağır toprak)</option>
+                            <option value="kumlu">Kumlu Toprak (Hafif toprak)</option>
+                            <option value="siltli">Siltli Toprak (Orta ağır)</option>
+                        </optgroup>
+                        
+                        <optgroup label="🌾 Türkiye'nin Toprak Tipleri">
+                            <option value="alluviyal">Alüvyal Topraklar (Akarsu ağızları)</option>
+                            <option value="cernozem">Çernozem (Karadeniz bölgesi)</option>
+                            <option value="kestane">Kestane Rengi Topraklar (İç Anadolu)</option>
+                            <option value="akdeniz_kirmiisi">Akdeniz Kırmızısı (Güney sahil)</option>
+                            <option value="kahverengi_orman">Kahverengi Orman Toprakları</option>
+                            <option value="kolluval">Kolüvyal Topraklar (Yamaç etek)</option>
+                            <option value="hidromorf">Hidromorf Topraklar (Sulak alan)</option>
+                            <option value="regosol">Regosol (Genç toprak)</option>
+                            <option value="rendzina">Rendzina (Kireçli ana materyal)</option>
+                            <option value="solonetz">Solonetz (Tuzlu-alkali)</option>
+                            <option value="soloncak">Solonçak (Tuzlu toprak)</option>
+                            <option value="vertisol">Vertisol (Şişme-büzülme)</option>
+                        </optgroup>
+                        
+                        <optgroup label="🏔️ Özel Durumlar">
+                            <option value="organik">Organik Topraklar (Turba)</option>
+                            <option value="volkanik">Volkanik Topraklar (Andosol)</option>
+                            <option value="kirecsiz_kahverengi">Kireçsiz Kahverengi</option>
+                            <option value="kirec_topraklari">Kireç Toprakları</option>
+                            <option value="step">Step Toprakları</option>
+                            <option value="yuksek_dag">Yüksek Dağ Toprakları</option>
+                        </optgroup>
+                        
+                        <optgroup label="🌾 Karışım Topraklar">
+                            <option value="kumlu_tinli">Kumlu Tınlı Toprak</option>
+                            <option value="killi_tinli">Killi Tınlı Toprak</option>
+                            <option value="siltli_tinli">Siltli Tınlı Toprak</option>
+                            <option value="kumlu_killi">Kumlu Killi Toprak</option>
+                            <option value="siltli_killi">Siltli Killi Toprak</option>
+                            <option value="turba_tinli">Turba Tınlı Toprak</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="irrigation_frequency">💧 Sulama Sıklığı (gün)</label>
+                    <input type="number" id="irrigation_frequency" name="irrigation_frequency" min="1" max="7" value="2">
+                </div>
+                
+                <!-- Sulama Sistemi -->
+                <h3 style="margin: 20px 0 15px 0; color: #2c3e50; font-size: 1.1em;">💧 Sulama Sistemi</h3>
+                
+                <div class="form-group">
+                    <label for="irrigation_type">🚿 Sulama Türü</label>
+                    <select id="irrigation_type" name="irrigation_system">
+                        <option value="drip">Damla Sulama (%90 verim)</option>
+                        <option value="sprinkler">Yağmurlama (%75 verim)</option>
+                        <option value="furrow">Karık Sulama (%60 verim)</option>
+                        <option value="flood">Salma Sulama (%45 verim)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="flow_rate">🌊 Akış Hızı (L/s)</label>
+                    <input type="number" id="flow_rate" name="flow_rate" 
+                           placeholder="Akış hızını girin" min="1" max="100" step="0.1" value="10"
+                           title="Sulama sisteminin saniyedeki su akış miktarı">
+                    <small style="color: #666; font-size: 0.85em;">
+                        💡 Varsayılan: 10 L/s (Damla sulama için uygun)
+                    </small>
+                </div>
+            </div>
+            
+            <!-- Sonuçlar Bölümü - İki Sütunlu Karşılaştırma -->
+            <div class="results-section" id="results" style="display: none;">
+                <h2 class="section-title">� Sulama İhtiyacı Analizi</h2>
+                
+                <div class="comparison-container">
+                    <div class="comparison-column api-column">
+                        <h3>🌐 API Hava Durumu ile Hesaplama</h3>
+                        <div id="api_results">
+                            <!-- API sonuçları buraya gelecek -->
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-column manual-column">
+                        <h3>📱 Manuel Sensör Verisi ile Hesaplama</h3>
+                        <div id="manual_results">
+                            <!-- Manuel sonuçları buraya gelecek -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-summary">
+                    <div id="comparison_summary">
+                        <!-- Karşılaştırma özeti buraya gelecek -->
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Sensör Kontrolleri -->
+        <div class="sensor-controls">
+            <h2 class="section-title" style="color: white;">📡 Sensör Verileri (Manuel Kontrol)</h2>
+            <p style="margin-bottom: 20px; color: rgba(255, 255, 255, 0.9); font-size: 1rem; text-align: center;">
+                Gerçek sensör verileriniz olmadığında bu kontrolleri kullanarak sensör verilerini simüle edebilirsiniz.
+            </p>
+            
+            <div class="sensor-grid">
+                <!-- Toprak Nemi -->
+                <div class="sensor-item">
+                    <div class="sensor-icon">💧</div>
+                    <div class="sensor-label">Toprak Nemi</div>
+                    <div class="sensor-value" id="soil_moisture_value">50<span class="sensor-unit">%</span></div>
+                    <span class="status-indicator status-optimal" id="soil_moisture_status"></span>
+                    <input type="range" id="soil_moisture_slider" name="soil_moisture" class="slider" min="0" max="100" value="50">
+                </div>
+                
+                <!-- Sıcaklık -->
+                <div class="sensor-item">
+                    <div class="sensor-icon">🌡️</div>
+                    <div class="sensor-label">Sıcaklık</div>
+                    <div class="sensor-value" id="temperature_value">25<span class="sensor-unit">°C</span></div>
+                    <span class="status-indicator status-optimal" id="temperature_status"></span>
+                    <input type="range" id="temperature_slider" name="temperature" class="slider" min="-5" max="45" value="25">
+                </div>
+                
+                <!-- Nem -->
+                <div class="sensor-item">
+                    <div class="sensor-icon">💨</div>
+                    <div class="sensor-label">Hava Nemi</div>
+                    <div class="sensor-value" id="humidity_value">60<span class="sensor-unit">%</span></div>
+                    <span class="status-indicator status-optimal" id="humidity_status"></span>
+                    <input type="range" id="humidity_slider" name="humidity" class="slider" min="0" max="100" value="60">
+                </div>
+                
+                <!-- Işık Şiddeti -->
+                <div class="sensor-item">
+                    <div class="sensor-icon">☀️</div>
+                    <div class="sensor-label">Işık Şiddeti</div>
+                    <div class="sensor-value" id="light_intensity_value">70<span class="sensor-unit">%</span></div>
+                    <span class="status-indicator status-optimal" id="light_intensity_status"></span>
+                    <input type="range" id="light_intensity_slider" name="light_intensity" class="slider" min="0" max="100" value="70">
+                </div>
+                
+                <!-- Rüzgar Hızı -->
+                <div class="sensor-item">
+                    <div class="sensor-icon">🌬️</div>
+                    <div class="sensor-label">Rüzgar Hızı</div>
+                    <div class="sensor-value" id="wind_speed_value">5<span class="sensor-unit">km/h</span></div>
+                    <span class="status-indicator status-optimal" id="wind_speed_status"></span>
+                    <input type="range" id="wind_speed_slider" name="wind_speed" class="slider" min="0" max="50" value="5">
+                </div>
+            </div>
+        </div>
+        </form>
+        
+        <!-- Geçmiş Kayıtlar Bölümü - Kompakt Tasarım -->
+        <div class="history-section-compact" id="history_section" style="display: none;">
+            <div class="history-header">
+                <h3 class="history-title">📊 Geçmiş Hesaplama Kayıtları</h3>
+                <button type="button" id="close_history_btn" class="btn-close-history">✕</button>
+            </div>
+            
+            <div class="history-controls-compact">
+                <button type="button" id="show_history_btn" class="btn btn-secondary btn-small">
+                    📋 Geçmişi Göster
+                </button>
+                <button type="button" id="show_stats_btn" class="btn btn-secondary btn-small">
+                    📈 İstatistikler
+                </button>
+                <button type="button" id="export_history_btn" class="btn btn-secondary btn-small">
+                    📤 Dışa Aktar
+                </button>
+                <button type="button" id="clear_history_btn" class="btn btn-accent btn-small">
+                    🗑️ Geçmişi Temizle
+                </button>
+            </div>
+            
+            <div class="history-content-compact">
+                <div id="history_stats" class="stats-container" style="display: none;">
+                    <!-- İstatistikler buraya gelecek -->
+                </div>
+                
+                <div id="history_list" class="history-list-container" style="display: none;">
+                    <!-- Geçmiş listesi buraya gelecek -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kontrol Butonları -->
+        <div class="control-buttons">
+            <button type="button" id="calculateBtn" class="btn btn-primary btn-large">
+                💧 Sulama İhtiyacı Belirle
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-secondary">
+                🔄 Formu Temizle
+            </button>
+            <button type="button" id="historyBtn" class="btn btn-info">
+                📊 Geçmiş Kayıtlar
+            </button>
+        </div>
+        
+        <!-- Otomatik Hesaplama -->
+        <div style="text-align: center; margin-top: 15px;">
+            <label style="font-size: 1rem; color: rgba(255, 255, 255, 0.9); font-weight: 500; cursor: pointer;">
+                <input type="checkbox" id="autoCalculate" style="margin-right: 8px; transform: scale(1.2);">
+                🤖 Otomatik hesaplama (değerler değiştiğinde hesapla)
+                <span id="autoCalcStatus" style="margin-left: 10px; opacity: 0.7;">❌ Kapalı</span>
+            </label>
+        </div>
+        
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Sulama ihtiyacı hesaplanıyor...</p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>💧 <strong>DSI Sulama AI</strong> - Akıllı Sulama Hesaplama Sistemi</p>
+            <p>TAGEM suET metodolojisi ve Penman-Monteith denklemi kullanılarak geliştirilmiştir</p>
+            <p><small>© 2024 - Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü metodolojisi referans alınmıştır</small></p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
